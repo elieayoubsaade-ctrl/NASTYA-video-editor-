@@ -1,0 +1,18 @@
+{
+  "name": "nastya-editor-connector",
+  "version": "0.1.0",
+  "description": "Connects the Claude desktop app to Adobe Premiere Pro (through the Nastya Editor panel) and keeps the edit log and style guide.",
+  "main": "src/index.js",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "ws": "^8.23.2",
+    "zod": "^3.25.76"
+  }
+}

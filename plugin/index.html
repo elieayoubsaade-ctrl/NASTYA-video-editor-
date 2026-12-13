@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="row"><span id="dot" class="dot"></span><span id="conn">Waiting for Claude…</span></div>
+    <p id="hint" class="hint">Open the Claude app. This panel connects by itself.</p>
+    <label class="row rec"><input type="checkbox" id="rec" checked /> Learn from my edits</label>
+    <div class="row small"><span>Changes today:</span>&nbsp;<b id="count">0</b></div>
+    <div id="last" class="small muted"></div>
+    <div id="claude" class="small claude"></div>
+    <div id="ver" class="small muted ver"></div>
+    <script src="src/main.js"></script>
+  </body>
+</html>

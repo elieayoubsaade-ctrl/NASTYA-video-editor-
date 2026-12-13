@@ -1,0 +1,38 @@
+{
+  "id": "com.nastya.editor.premiere",
+  "name": "Nastya Editor",
+  "version": "0.1.0",
+  "main": "index.html",
+  "manifestVersion": 5,
+  "host": { "app": "premierepro", "minVersion": "25.6.0" },
+  "requiredPermissions": {
+    "network": {
+      "domains": [
+        "ws://127.0.0.1:47653",
+        "ws://127.0.0.1:47654",
+        "ws://127.0.0.1:47655",
+        "ws://127.0.0.1:47656",
+        "ws://127.0.0.1:47657"
+      ]
+    },
+    "localFileSystem": "fullAccess",
+    "allowCodeGenerationFromStrings": true
+  },
+  "entrypoints": [
+    {
+      "type": "panel",
+      "id": "main",
+      "label": { "default": "Nastya Editor" },
+      "minimumSize": { "width": 220, "height": 150 },
+      "maximumSize": { "width": 2000, "height": 2000 },
+      "preferredDockedSize": { "width": 260, "height": 170 },
+      "preferredFloatingSize": { "width": 260, "height": 170 },
+      "icons": [
+        { "width": 23, "height": 23, "path": "icons/panel.png", "scale": [1, 2], "theme": ["darkest", "dark", "medium", "lightest", "light"] }
+      ]
+    }
+  ],
+  "icons": [
+    { "width": 48, "height": 48, "path": "icons/plugin.png", "scale": [1, 2], "theme": ["darkest", "dark", "medium", "lightest", "light"], "species": ["pluginList"] }
+  ]
+}

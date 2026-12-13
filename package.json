@@ -1,0 +1,15 @@
+{
+  "name": "nastya-video-editor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Claude + Adobe Premiere Pro: a Premiere panel, a Claude connector, and an edit recorder that learns the editor's style.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test plugin/test/*.test.js && cd connector && node --test test/*.test.js",
+    "build": "node scripts/build.js"
+  },
+  "devDependencies": {
+    "@anthropic-ai/mcpb": "2.1.2",
+    "adm-zip": "^0.5.16"
+  }
+}

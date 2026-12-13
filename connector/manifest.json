@@ -1,0 +1,216 @@
+{
+  "manifest_version": "0.3",
+  "name": "nastya-editor",
+  "display_name": "Nastya Editor (Premiere Pro)",
+  "version": "0.1.0",
+  "description": "Lets Claude edit in Adobe Premiere Pro with you, and learn your editing style.",
+  "long_description": "Connects Claude to Adobe Premiere Pro through the Nastya Editor panel: Claude can read the timeline, cut, trim, move, add effects, transitions, titles and markers, look at frames, and export. An edit recorder notes every change (yours and Claude's) on this computer, and Claude turns that into a style guide it follows. Needs the Nastya Editor panel installed in Premiere Pro 25.6 or newer. Nothing is sent anywhere except to Claude.",
+  "author": {
+    "name": "FATKID for Nastya"
+  },
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "src/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/src/index.js"
+      ],
+      "env": {
+        "NASTYA_EDITOR_NAME": "${user_config.editor_name}",
+        "NASTYA_DATA_DIR": "${user_config.data_folder}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "premiere_status",
+      "description": "Is Premiere connected? Which project and sequence are open, which Premiere version."
+    },
+    {
+      "name": "get_project",
+      "description": "The open project: its sequences (with ids) and every bin and item (clips, media paths, offline media)."
+    },
+    {
+      "name": "get_timeline",
+      "description": "The whole timeline of a sequence: every track and clip (id, timeline start/end, source in/out, media, effects, speed, disabled), transitions, markers, playhead, in/out, size and fps."
+    },
+    {
+      "name": "get_clip_details",
+      "description": "One clip in full: all its effects (including Motion, Opacity, Volume) with every setting and keyframe count."
+    },
+    {
+      "name": "list_available",
+      "description": "What can be applied: video_effects (match names + names), audio_effects, transitions (match names), or mogrts (the installed Motion Graphics templates folder)."
+    },
+    {
+      "name": "open_sequence",
+      "description": "Open a sequence in the timeline and make it active."
+    },
+    {
+      "name": "create_sequence",
+      "description": "Create a sequence: empty, from a .sqpreset file, or from project items (Premiere matches their settings and lays them out)."
+    },
+    {
+      "name": "import_media",
+      "description": "Import files from this computer into the project (into a bin, created if needed)."
+    },
+    {
+      "name": "organize_project",
+      "description": "Organize the Project panel: create_bin, move items into a bin, rename an item, or set its colour label."
+    },
+    {
+      "name": "save_project",
+      "description": "Save the project (Ctrl/Cmd+S)."
+    },
+    {
+      "name": "add_clip",
+      "description": "Put a project item on the timeline at a time, on a video and audio track."
+    },
+    {
+      "name": "move_clips",
+      "description": "Move clips along the timeline (to a start time, or by seconds; negative = left), or to another track with toTrack."
+    },
+    {
+      "name": "trim_clip",
+      "description": "Trim a clip's edges."
+    },
+    {
+      "name": "slip_clip",
+      "description": "Slip: keep the clip's place and length on the timeline but show a different part of the source."
+    },
+    {
+      "name": "split_clip",
+      "description": "Cut a clip in two at a timeline time (like the razor tool)."
+    },
+    {
+      "name": "remove_clips",
+      "description": "Delete clips."
+    },
+    {
+      "name": "close_gaps",
+      "description": "Pull clips on a track left so there are no empty gaps between them (linked audio follows)."
+    },
+    {
+      "name": "change_clips",
+      "description": "Change clips: enable/disable, rename, or set speed (e.g."
+    },
+    {
+      "name": "select_clips",
+      "description": "Select clips in the timeline (empty list clears the selection), e.g."
+    },
+    {
+      "name": "add_effect",
+      "description": "Add an effect to clips, optionally with settings."
+    },
+    {
+      "name": "remove_effect",
+      "description": "Remove an effect (by match name or display name) from clips."
+    },
+    {
+      "name": "set_effect",
+      "description": "Change effect settings on clips, including the built-in ones: \"Motion\" (Scale, Position [x,y], Rotation, Anchor Point), \"Opacity\" (Opacity, Blend Mode), \"Volume\" (Level), Lumetri, etc."
+    },
+    {
+      "name": "add_transition",
+      "description": "Add a video transition at the start or end of clips (default Cross Dissolve)."
+    },
+    {
+      "name": "remove_transition",
+      "description": "Remove the transition at the start or end of clips."
+    },
+    {
+      "name": "add_title",
+      "description": "Place a title / lower third from a Motion Graphics template (.mogrt file path, or a Creative Cloud Library element), set its text and length."
+    },
+    {
+      "name": "markers",
+      "description": "Add or remove sequence markers (comments, chapters, to-dos for her)."
+    },
+    {
+      "name": "playhead_and_in_out",
+      "description": "Move the playhead (at) and/or set the sequence in/out points."
+    },
+    {
+      "name": "set_track",
+      "description": "Mute/unmute or rename a track (V1, A2...)."
+    },
+    {
+      "name": "detect_scene_cuts",
+      "description": "Premiere's Scene Edit Detection on clips: cut them at every camera change, or only add markers there."
+    },
+    {
+      "name": "export_video",
+      "description": "Export the sequence to a video file."
+    },
+    {
+      "name": "export_timeline_file",
+      "description": "Write the timeline as an interchange file: otio (OpenTimelineIO), fcpxml or aaf."
+    },
+    {
+      "name": "run_premiere_script",
+      "description": "Escape hatch for anything the other tools do not cover: runs JavaScript inside Premiere with the full UXP API."
+    },
+    {
+      "name": "look_at_frames",
+      "description": "See still frames of the edit as images."
+    },
+    {
+      "name": "get_style_guide",
+      "description": "Read the style guide (how she edits)."
+    },
+    {
+      "name": "get_style_report",
+      "description": "Numbers and examples from her edit log."
+    },
+    {
+      "name": "save_style_guide",
+      "description": "Save a new version of the style guide."
+    },
+    {
+      "name": "record_feedback",
+      "description": "Write down what she says about an edit."
+    },
+    {
+      "name": "get_recent_edits",
+      "description": "Recent edits on the timeline, hers and Claude's."
+    },
+    {
+      "name": "recorder",
+      "description": "Pause or resume learning from her edits."
+    }
+  ],
+  "keywords": [
+    "premiere",
+    "video",
+    "editing",
+    "adobe"
+  ],
+  "license": "MIT",
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  },
+  "user_config": {
+    "editor_name": {
+      "type": "string",
+      "title": "Editor's name",
+      "description": "Used in the style guide (\"How ... edits\").",
+      "default": "Nastya",
+      "required": false
+    },
+    "data_folder": {
+      "type": "directory",
+      "title": "Where to keep the edit log and style guide",
+      "description": "A folder on this computer. Default: Documents/Nastya Editor.",
+      "default": "${DOCUMENTS}/Nastya Editor",
+      "required": false
+    }
+  }
+}

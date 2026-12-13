@@ -1,0 +1,10 @@
+body { font-family: sans-serif; font-size: 12px; color: var(--uxp-host-text-color, #ddd); padding: 10px; }
+.row { display: flex; align-items: center; margin: 4px 0; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: #888; margin-right: 8px; }
+.dot.on { background: #3fbf6f; }
+.hint { color: #aaa; margin: 2px 0 8px 17px; }
+.rec input { margin-right: 6px; }
+.small { font-size: 11px; }
+.muted { color: #999; }
+.claude { color: #d9a441; margin-top: 6px; min-height: 14px; }
+.ver { position: fixed; bottom: 6px; right: 8px; }
